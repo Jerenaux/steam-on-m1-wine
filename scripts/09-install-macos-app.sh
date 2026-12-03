@@ -25,6 +25,8 @@ APP_NAME="Steam on M1 Wine.app"
 INSTALL_APP_DIR="${INSTALL_APP_DIR:-$HOME/Applications}"
 APP_PATH="$INSTALL_APP_DIR/$APP_NAME"
 VERSION="${STEAM_ON_M1_WINE_VERSION:-0.6}"
+STEAM_LAUNCH_SCRIPT="${STEAM_LAUNCH_SCRIPT:-$REPO_ROOT/scripts/launch-steam.sh}"
+[[ -x "$STEAM_LAUNCH_SCRIPT" ]] || die "Launcher not executable: $STEAM_LAUNCH_SCRIPT"
 
 log_step "Installing $APP_NAME to $INSTALL_APP_DIR"
 
@@ -84,7 +86,7 @@ LOG_FILE="/tmp/steam-on-m1-wine-launcher.log"
 
 {
     printf '\n== %s boot via %s.app ==\n' "\$(date '+%F %T')" "Steam on M1 Wine"
-    exec "\$REPO_ROOT/scripts/launch-steam.sh" --foreground
+    exec "$STEAM_LAUNCH_SCRIPT" --foreground
 } >>"\$LOG_FILE" 2>&1
 LAUNCHER
 chmod +x "$APP_PATH/Contents/MacOS/launcher"

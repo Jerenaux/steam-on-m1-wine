@@ -10,6 +10,43 @@ rendering end-to-end via DXMT.
 
 ---
 
+## Native Apple silicon runtime (optional)
+
+[MetalSharp Wine](https://github.com/metalsharp/MetalSharp-Wine/releases) supplies
+signed native ARM64 Wine with FEX for Intel Windows programs. Install its arm64
+app in `~/Applications`. The tested release is MetalSharp Wine 11.12
+(based on Wine 11.22), on macOS 27.2.1.
+
+Keep the original prefix as a fallback. With Steam stopped, clone it on APFS:
+
+```bash
+cp -cR ~/.wine-steam ~/.wine-steam-metalsharp
+```
+
+In the copy's `Steam/bin/cef/cef.win*` directories, restore Valve's
+`steamwebhelper_real.exe` over `steamwebhelper.exe` if the legacy wrapper was
+installed. Verify the saved original is Valve's multi-megabyte binary first.
+The native runtime supplies its own browser and graphics fixes.
+
+Run `scripts/launch-steam-native.sh`, or select it for the existing Dock app:
+
+```bash
+STEAM_LAUNCH_SCRIPT="$PWD/scripts/launch-steam-native.sh" bash scripts/09-install-macos-app.sh
+```
+
+It uses `~/.wine-steam-metalsharp`, a 1440x900 virtual desktop, and the
+`-cef-single-process` flag verified to render the store. Set
+`WINE_VIRTUAL_DESKTOP=1280x800` to resize it, or an empty value to disable it.
+Do not apply the legacy DXMT installer or webhelper wrapper to this prefix.
+The existing watchdog continues to monitor only the original Rosetta prefix.
+Game performance has not been benchmarked.
+
+To restore the Dock app's Rosetta launcher, run
+`bash scripts/09-install-macos-app.sh` without `STEAM_LAUNCH_SCRIPT`.
+The original `~/.wine-steam` prefix and Wine bundle are unchanged.
+
+---
+
 ## Quick start
 
 ```bash
